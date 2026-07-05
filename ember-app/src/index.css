@@ -1,0 +1,119 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9dfcc;
+  font-family: 'Karla', sans-serif;
+  color: #2e2620;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  outline: none;
+}
+
+.frame {
+  width: min(430px, 100vw);
+  height: 100dvh; /* phones: fill the screen */
+  background: linear-gradient(180deg, #fbf7ee 0%, #f6efe1 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Anything wider than the app column (tablets/desktop): present it as a
+   centered floating card with breathing room, regardless of window height. */
+@media (min-width: 470px) {
+  .frame {
+    height: min(880px, calc(100dvh - 48px));
+    border-radius: 30px;
+    box-shadow: 0 24px 60px rgba(60, 40, 20, 0.22), 0 0 0 1px rgba(60, 40, 20, 0.06);
+  }
+}
+
+.scroll-y {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.scroll-y::-webkit-scrollbar {
+  display: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(46, 38, 32, 0.35);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: fadeIn 200ms ease;
+  z-index: 10;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fffdf8;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 30px rgba(60, 40, 20, 0.18);
+  padding: 20px 22px 24px;
+  animation: slideUp 250ms ease;
+  z-index: 11;
+}
+
+.sheet-grabber {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e0d4bd;
+  margin: 0 auto 16px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}

@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#efe9dd;font-family:'Karla',system-ui,sans-serif}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#2e2620;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 'Karla',sans-serif;color:#2e2620}
+.dv-opts{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#2e2620;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 'Karla',sans-serif;color:rgba(0,0,0,.55)}
+.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.dv-opt:target .dv-oid{background:#b4573e;color:#fff}
+.dv-next{margin:22px 0 0;font:12px/1.5 'Karla',sans-serif;color:rgba(0,0,0,.5)}
+textarea:focus,input:focus{outline:none}
+@keyframes gentlePulse{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t5">
+<div class="dv-thd"><a class="dv-tid" href="#t5">5</a><span class="dv-tname">Swipe gestures live on <a class="dv-oid" href="#4a">4a</a> (drag a task row: right = done, left = tomorrow) · Week in review · dev handoff</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="5a">
+<div class="dv-olabel"><a class="dv-oid" href="#5a">5a</a>Week in review — tap a day's bar to revisit it</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" title="" hint-size="430px,880px">
+  <div data-screen-label="5a Week in review" style="display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#fbf7ee 0%,#f6efe1 100%);font-family:'Karla',sans-serif;color:#2e2620">
+    <div style="padding:14px 22px 0">
+      <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b4573e">June 29 – July 5</div>
+      <div style="font:500 28px/1.15 'Newsreader',serif">The week, folded up</div>
+    </div>
+    <div style="margin:16px 22px 0;background:#fffdf8;border:1px solid #e8ddc9;border-radius:16px;box-shadow:0 2px 10px rgba(120,90,50,.06);padding:16px">
+      <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f;margin-bottom:12px">Mood, day by day</div>
+      <div style="display:flex;gap:8px;align-items:flex-end;height:76px">
+        <sc-for list="{{ t5Bars }}" as="b" hint-placeholder-count="7">
+          <button onClick="{{ b.pick }}" style="{{ b.style }}">
+            <div style="{{ b.barStyle }}"></div>
+            <div style="{{ b.lblStyle }}">{{ b.name }}</div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin:12px 22px 0;background:#f1e6d2;border-radius:14px;padding:13px 16px">
+      <div style="display:flex;align-items:baseline;gap:8px">
+        <div style="font:600 10px 'Karla',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b4573e">{{ t5SelName }}</div>
+        <div style="font:500 10px 'Karla',sans-serif;color:#a4906f">{{ t5SelMeta }}</div>
+      </div>
+      <div style="font:italic 400 15px/1.5 'Newsreader',serif;color:#5c4f3e;margin-top:5px">{{ t5SelNote }}</div>
+    </div>
+    <div style="display:flex;gap:10px;margin:12px 22px 0">
+      <div style="flex:1;background:#fffdf8;border:1px solid #e8ddc9;border-radius:14px;padding:12px 14px">
+        <div style="font:500 26px 'Newsreader',serif">12</div>
+        <div style="font:400 11px 'Karla',sans-serif;color:#8a7a6a">tasks finished</div>
+      </div>
+      <div style="flex:1;background:#fffdf8;border:1px solid #e8ddc9;border-radius:14px;padding:12px 14px">
+        <div style="font:500 26px 'Newsreader',serif">5<span style="font-size:15px;color:#a4906f">/7</span></div>
+        <div style="font:400 11px 'Karla',sans-serif;color:#8a7a6a">pages written</div>
+      </div>
+      <div style="flex:1;background:#fffdf8;border:1px solid #e8ddc9;border-radius:14px;padding:12px 14px">
+        <div style="font:500 26px 'Newsreader',serif">4<span style="font-size:15px;color:#a4906f"> ›</span></div>
+        <div style="font:400 11px 'Karla',sans-serif;color:#8a7a6a">carried over</div>
+      </div>
+    </div>
+    <div style="margin:12px 22px 14px;flex:1;display:flex;flex-direction:column;justify-content:flex-end">
+      <div style="background:#fffdf8;border:1px solid #e8ddc9;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px">
+        <div style="width:10px;height:10px;border-radius:3px;background:#7a8c4e;flex:none"></div>
+        <div style="font:400 13px/1.45 'Karla',sans-serif;color:#5c4f3e"><b>Garden</b> was the most-tended shelf — 6 of 12 finished tasks.</div>
+      </div>
+    </div>
+  </div>
+</x-import>
+</div>
+
+<div class="dv-opt" id="5b">
+<div class="dv-olabel"><a class="dv-oid" href="#5b">5b</a>Developer handoff — packaged for Claude Code</div>
+<div class="dv-card" data-screen-label="5b Handoff package" style="width:360px;background:#fbf7ee;padding:24px 26px">
+  <div style="font:500 20px 'Newsreader',serif;color:#2e2620">design_handoff_ember_day_page/</div>
+  <div style="font:400 12.5px/1.6 'Karla',sans-serif;color:#8a7a6a;margin-top:10px">
+    <b style="color:#2e2620">README.md</b> — screens, interactions, state, design tokens, AWS notes<br>
+    <b style="color:#2e2620">Journaling App.dc.html</b> — the living prototype (reference, not production code)<br>
+    <b style="color:#2e2620">ios-frame.jsx</b> — device frame used by the prototype
+  </div>
+  <div style="font:400 11.5px/1.5 'Karla',sans-serif;color:#a4906f;margin-top:12px;padding-top:10px;border-top:1px solid #eadfca">Grab the zip from the download card in chat.</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "add screenshots to the handoff" · "monthly review" · "tune the swipe thresholds"</p>
+</section>
+
+<section class="dv-turn" id="t4">
+<div class="dv-thd"><a class="dv-tid" href="#t4">4</a><span class="dv-tname">Day Page (<a class="dv-oid" href="#3a">3a</a>) built out — working tabs: Today · Projects · Week</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="4a">
+<div class="dv-olabel"><a class="dv-oid" href="#4a">4a</a>Full prototype — check things off, add tasks, browse projects and the week; bell opens reminders</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" title="" hint-size="430px,880px">
+  <div data-screen-label="4a Day Page prototype" style="display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#fbf7ee 0%,#f6efe1 100%);font-family:'Karla',sans-serif;color:#2e2620;position:relative">
+
+    <!-- TODAY -->
+    <sc-if value="{{ t4TabToday }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+        <div style="padding:14px 22px 0;display:flex;align-items:flex-start;justify-content:space-between">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b4573e">Friday · July 4</div>
+            <div style="font:500 28px/1.15 'Newsreader',serif">The day's plan</div>
+          </div>
+          <button onClick="{{ openReminders }}" style="{{ bellStyle }}">🔔<sc-if value="{{ remindOn }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#b4573e;border:1.5px solid #fbf7ee"></span></sc-if></button>
+        </div>
+        <div style="margin:12px 22px 0;font:400 12px 'Karla',sans-serif;color:#a4906f">{{ t3aProgress }}</div>
+        <div style="margin:8px 22px 0;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ t3aTasks }}" as="k" hint-placeholder-count="5">
+            <div style="position:relative">
+              <div style="{{ k.underStyle }}">
+                <span style="font:700 12px 'Karla',sans-serif;color:#fff">✓ done</span>
+                <span style="font:700 12px 'Karla',sans-serif;color:#fff">tomorrow ›</span>
+              </div>
+              <div style="{{ k.rowStyle }}" onPointerDown="{{ k.pDown }}" onPointerMove="{{ k.pMove }}" onPointerUp="{{ k.pUp }}" onPointerCancel="{{ k.pUp }}">
+              <button onClick="{{ k.toggle }}" style="{{ k.boxStyle }}">{{ k.check }}</button>
+              <div style="flex:1;min-width:0" onClick="{{ k.openDetail }}">
+                <div style="{{ k.txtStyle }}">{{ k.txt }}</div>
+                <div style="display:flex;gap:6px;margin-top:3px;align-items:center">
+                  <sc-if value="{{ k.movedChip }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#8a7a6a;background:rgba(0,0,0,.05);padding:2px 7px;border-radius:999px">› tomorrow</span></sc-if>
+                  <sc-if value="{{ k.hasDue }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#b4573e;background:rgba(180,87,62,.1);padding:2px 7px;border-radius:999px">{{ k.due }}</span></sc-if>
+                  <sc-if value="{{ k.rec }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#8a7a6a">↻ weekly</span></sc-if>
+                  <sc-if value="{{ k.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#a4906f">{{ k.sub }}</span></sc-if>
+                </div>
+              </div>
+              <div style="{{ k.priStyle }}"></div>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px dashed #d8c8a8;border-radius:14px">
+            <span style="color:#b4573e;font:600 15px 'Karla',sans-serif">+</span>
+            <input placeholder="Add to today…" value="{{ t3aNew }}" onChange="{{ t3aOnNew }}" onKeyDown="{{ t3aOnKey }}" style="flex:1;border:none;background:transparent;font:400 14px 'Karla',sans-serif;color:#2e2620">
+          </div>
+        </div>
+        <div style="margin:12px 22px 0;background:#fffdf8;border:1px solid #e8ddc9;border-radius:16px;box-shadow:0 2px 10px rgba(120,90,50,.06);padding:0 0 4px">
+          <div style="padding:12px 16px 0;font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f">The day's words</div>
+          <textarea placeholder="How did it all go?" style="width:100%;box-sizing:border-box;height:74px;border:none;background:transparent;resize:none;padding:8px 16px;font:400 15px/1.6 'Newsreader',serif;color:#2e2620"></textarea>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- PROJECTS -->
+    <sc-if value="{{ t4TabProjects }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+        <div style="padding:14px 22px 0">
+          <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b4573e">Projects</div>
+          <div style="font:500 28px/1.15 'Newsreader',serif">The shelves</div>
+        </div>
+        <div style="flex:1;overflow:hidden;margin-top:14px;display:flex;flex-direction:column;gap:10px;padding:0 22px">
+          <sc-for list="{{ t3cShelves }}" as="p" hint-placeholder-count="3">
+            <div style="{{ p.shelfStyle }}">
+              <div onClick="{{ p.open }}" style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 16px">
+                <div style="width:10px;height:10px;border-radius:3px;background:{{ p.color }}"></div>
+                <div style="font:500 17px 'Newsreader',serif;flex:1">{{ p.name }}</div>
+                <div style="display:flex;gap:3px">
+                  <sc-for list="{{ p.dots }}" as="dt" hint-placeholder-count="4"><div style="{{ dt.s }}"></div></sc-for>
+                </div>
+                <div style="font:400 11px 'Karla',sans-serif;color:#a4906f;width:34px;text-align:right">{{ p.count }}</div>
+              </div>
+              <sc-if value="{{ p.isOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:0 16px 12px;display:flex;flex-direction:column;gap:2px">
+                  <sc-for list="{{ p.tasks }}" as="k" hint-placeholder-count="3">
+                    <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #f4ecdc">
+                      <button onClick="{{ k.toggle }}" style="{{ k.boxStyle }}">{{ k.check }}</button>
+                      <div style="{{ k.txtStyle }}">{{ k.txt }}</div>
+                      <sc-if value="{{ k.hasDue }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#b4573e">{{ k.due }}</span></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border:1.5px dashed #d8c8a8;border-radius:14px;font:600 13px 'Karla',sans-serif;color:#a4906f">+ new shelf</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- WEEK -->
+    <sc-if value="{{ t4TabWeek }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+        <div style="padding:14px 22px 0">
+          <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b4573e">Schedule</div>
+          <div style="font:500 28px/1.15 'Newsreader',serif">This week</div>
+        </div>
+        <div style="display:flex;gap:6px;margin:14px 22px 0">
+          <sc-for list="{{ t4Days }}" as="d" hint-placeholder-count="7">
+            <button onClick="{{ d.pick }}" style="{{ d.style }}">
+              <span style="font:600 9px 'Karla',sans-serif;letter-spacing:.06em">{{ d.name }}</span>
+              <span style="font:500 16px 'Newsreader',serif">{{ d.num }}</span>
+              <span style="{{ d.dotStyle }}"></span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="flex:1;overflow:hidden;margin-top:14px;padding:0 22px;display:flex;flex-direction:column;gap:6px">
+          <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f">{{ t4DayTitle }}</div>
+          <sc-if value="{{ t4DayEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;padding:34px 30px;font:italic 400 16px/1.5 'Newsreader',serif;color:#a4906f">Nothing scheduled — a day for the journal.</div>
+          </sc-if>
+          <sc-for list="{{ t4DayTasks }}" as="k" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fffdf8;border:1px solid #e8ddc9;border-radius:14px">
+              <div style="width:8px;height:8px;border-radius:3px;background:{{ k.color }};flex:none"></div>
+              <div style="flex:1;font:500 14.5px 'Karla',sans-serif">{{ k.txt }}</div>
+              <sc-if value="{{ k.rec }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#8a7a6a">↻</span></sc-if>
+              <span style="font:600 10.5px 'Karla',sans-serif;color:#a4906f">{{ k.when }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- tab bar -->
+    <div style="display:flex;gap:6px;justify-content:center;align-items:center;padding:10px 22px 8px">
+      <sc-for list="{{ t4Tabs }}" as="t" hint-placeholder-count="3">
+        <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button>
+      </sc-for>
+    </div>
+
+    <!-- TASK DETAIL SHEET -->
+    <sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeDetail }}" style="position:absolute;inset:0;background:rgba(46,38,32,.35);backdrop-filter:blur(2px)"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:#fffdf8;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(60,40,20,.18);padding:20px 22px 24px">
+        <div style="width:36px;height:4px;border-radius:2px;background:#e0d4bd;margin:0 auto 16px"></div>
+        <div style="font:500 22px/1.25 'Newsreader',serif">{{ detailTitle }}</div>
+        <div style="display:flex;gap:8px;align-items:center;margin:8px 0 16px">
+          <span style="font:600 10.5px 'Karla',sans-serif;color:#8a7a6a;background:rgba(0,0,0,.05);padding:3px 9px;border-radius:999px">{{ detailProj }}</span>
+          <span style="font:600 10.5px 'Karla',sans-serif;color:#b4573e;background:rgba(180,87,62,.1);padding:3px 9px;border-radius:999px">{{ detailDue }}</span>
+          <sc-if value="{{ detailRec }}" hint-placeholder-val="{{ false }}"><span style="font:600 10.5px 'Karla',sans-serif;color:#8a7a6a">↻ weekly</span></sc-if>
+        </div>
+        <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f;margin-bottom:8px">Priority</div>
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <sc-for list="{{ detailPris }}" as="pp" hint-placeholder-count="3">
+            <button onClick="{{ pp.pick }}" style="{{ pp.style }}">{{ pp.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ detailHasSubs }}" hint-placeholder-val="{{ false }}">
+          <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f;margin-bottom:6px">Steps</div>
+          <div style="display:flex;flex-direction:column;margin-bottom:14px">
+            <sc-for list="{{ detailSubs }}" as="sb" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f4ecdc">
+                <button onClick="{{ sb.toggle }}" style="{{ sb.boxStyle }}">{{ sb.check }}</button>
+                <div style="{{ sb.txtStyle }}">{{ sb.txt }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div style="display:flex;gap:8px">
+          <button onClick="{{ detailMove }}" style="flex:1;border:1px solid #e0d4bd;cursor:pointer;background:#fffdf8;color:#8a7a6a;font:700 13px 'Karla',sans-serif;padding:13px 0;border-radius:14px">{{ detailMovedLabel }}</button>
+          <button onClick="{{ closeDetail }}" style="flex:1;border:none;cursor:pointer;background:#2e2620;color:#f6efe1;font:700 13px 'Karla',sans-serif;padding:13px 0;border-radius:14px">Done</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- REMINDERS SHEET -->
+    <sc-if value="{{ remindersOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeReminders }}" style="position:absolute;inset:0;background:rgba(46,38,32,.35);backdrop-filter:blur(2px)"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:#fffdf8;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(60,40,20,.18);padding:20px 22px 26px">
+        <div style="width:36px;height:4px;border-radius:2px;background:#e0d4bd;margin:0 auto 16px"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div style="font:500 22px 'Newsreader',serif">Daily check-in</div>
+          <button onClick="{{ toggleRemind }}" style="{{ remindToggleStyle }}"><span style="{{ remindKnobStyle }}"></span></button>
+        </div>
+        <div style="font:400 13px/1.5 'Karla',sans-serif;color:#8a7a6a;margin-bottom:18px">{{ remindSummary }}</div>
+        <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f;margin-bottom:8px">Time</div>
+        <div style="display:flex;gap:8px;margin-bottom:18px">
+          <sc-for list="{{ remindTimes }}" as="rt" hint-placeholder-count="4">
+            <button onClick="{{ rt.pick }}" style="{{ rt.style }}">{{ rt.label }}</button>
+          </sc-for>
+        </div>
+        <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f;margin-bottom:8px">Days</div>
+        <div style="display:flex;gap:6px;margin-bottom:20px">
+          <sc-for list="{{ remindDays }}" as="rd" hint-placeholder-count="7">
+            <button onClick="{{ rd.pick }}" style="{{ rd.style }}">{{ rd.label }}</button>
+          </sc-for>
+        </div>
+        <button onClick="{{ closeReminders }}" style="width:100%;border:none;cursor:pointer;background:#2e2620;color:#f6efe1;font:700 14px 'Karla',sans-serif;padding:14px 0;border-radius:14px">Done</button>
+      </div>
+    </sc-if>
+  </div>
+</x-import>
+</div>
+
+<div class="dv-opt" id="4b">
+<div class="dv-olabel"><a class="dv-oid" href="#4b">4b</a>Onboarding &amp; sign-in — 4 steps; Cognito behind the email + social buttons</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" title="" hint-size="430px,880px">
+  <div data-screen-label="4b Onboarding" style="display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#fbf7ee 0%,#f6efe1 100%);font-family:'Karla',sans-serif;color:#2e2620">
+
+    <sc-if value="{{ t4bStep0 }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 36px;text-align:center;gap:14px">
+        <div style="width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#e08a5c 0%,rgba(224,138,92,.25) 55%,transparent 75%);animation:gentlePulse 3.5s ease-in-out infinite"></div>
+        <div style="font:500 38px/1.1 'Newsreader',serif;margin-top:6px">Ember</div>
+        <div style="font:400 15px/1.55 'Karla',sans-serif;color:#8a7a6a">One warm page a day —<br>your plans and your words, together.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ t4bStep1 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 30px;gap:10px">
+        <div style="font:500 28px/1.2 'Newsreader',serif;margin-bottom:6px">Keep it yours</div>
+        <div style="font:400 14px/1.55 'Karla',sans-serif;color:#8a7a6a;margin-bottom:12px">Your pages sync privately to your own account.</div>
+        <div style="display:flex;align-items:center;gap:10px;background:#fffdf8;border:1px solid #e8ddc9;border-radius:14px;padding:13px 16px">
+          <input placeholder="you@example.com" value="{{ t4bEmail }}" onChange="{{ t4bOnEmail }}" style="flex:1;border:none;background:transparent;font:400 15px 'Karla',sans-serif;color:#2e2620">
+        </div>
+        <button onClick="{{ t4bNext }}" style="border:none;cursor:pointer;background:#2e2620;color:#f6efe1;font:700 14px 'Karla',sans-serif;padding:14px 0;border-radius:14px">Continue with email</button>
+        <div style="display:flex;align-items:center;gap:10px;margin:6px 0"><div style="flex:1;height:1px;background:#e0d4bd"></div><div style="font:400 11px 'Karla',sans-serif;color:#a4906f">or</div><div style="flex:1;height:1px;background:#e0d4bd"></div></div>
+        <button onClick="{{ t4bNext }}" style="border:1px solid #e0d4bd;cursor:pointer;background:#fffdf8;color:#2e2620;font:600 13px 'Karla',sans-serif;padding:12px 0;border-radius:14px"> Continue with Apple</button>
+        <button onClick="{{ t4bNext }}" style="border:1px solid #e0d4bd;cursor:pointer;background:#fffdf8;color:#2e2620;font:600 13px 'Karla',sans-serif;padding:12px 0;border-radius:14px">G · Continue with Google</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ t4bStep2 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 30px;gap:10px">
+        <div style="font:500 28px/1.2 'Newsreader',serif">A gentle nudge?</div>
+        <div style="font:400 14px/1.55 'Karla',sans-serif;color:#8a7a6a;margin-bottom:10px">Pick when Ember should ask about your day. You can change this anytime from the bell.</div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <sc-for list="{{ remindTimes }}" as="rt" hint-placeholder-count="4">
+            <button onClick="{{ rt.pick }}" style="{{ rt.style }}">{{ rt.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:6px">
+          <sc-for list="{{ remindDays }}" as="rd" hint-placeholder-count="7">
+            <button onClick="{{ rd.pick }}" style="{{ rd.style }}">{{ rd.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ t4bStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 36px;text-align:center;gap:12px">
+        <div style="width:56px;height:56px;border-radius:50%;background:#b4573e;color:#fff;font:700 24px 'Karla',sans-serif;display:flex;align-items:center;justify-content:center">✓</div>
+        <div style="font:500 30px/1.15 'Newsreader',serif">The desk is set</div>
+        <div style="font:400 14px/1.55 'Karla',sans-serif;color:#8a7a6a">{{ remindSummary }}</div>
+        <button onClick="{{ t4bRestart }}" style="border:none;cursor:pointer;background:transparent;color:#b4573e;font:600 12px 'Karla',sans-serif;margin-top:8px;text-decoration:underline">↻ replay flow</button>
+      </div>
+    </sc-if>
+
+    <div style="padding:0 30px 18px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:5px;justify-content:center;align-items:center">
+        <sc-for list="{{ t4bDots }}" as="od" hint-placeholder-count="4"><div style="{{ od.s }}"></div></sc-for>
+      </div>
+      <sc-if value="{{ t4bShowNext }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ t4bNext }}" style="border:none;cursor:pointer;background:#b4573e;color:#fff;font:700 14px 'Karla',sans-serif;padding:14px 0;border-radius:14px">{{ t4bNextLabel }}</button>
+      </sc-if>
+    </div>
+  </div>
+</x-import>
+</div>
+
+</div>
+<p class="dv-next">Try next: "swipe gestures on task rows" · "a week-in-review page" · "export this to a handoff package"</p>
+</section>
+
+<section class="dv-turn" id="t3">
+<div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">Pivot: a day page that mixes todos + journaling · 3 organizing metaphors + reworked AWS</span></div>
+<div class="dv-opts">
+
+<!-- ============ 3a: Day Page ============ -->
+<div class="dv-opt" id="3a">
+<div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>Day Page — classic checklist up top, the day's words below</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" title="" hint-size="430px,880px">
+  <div data-screen-label="3a Day Page" style="display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#fbf7ee 0%,#f6efe1 100%);font-family:'Karla',sans-serif;color:#2e2620">
+    <div style="padding:14px 22px 0;display:flex;align-items:flex-start;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b4573e">Friday · July 4</div>
+        <div style="font:500 28px/1.15 'Newsreader',serif">The day's plan</div>
+      </div>
+      <div style="width:40px;height:40px;border-radius:12px;border:1px solid #e8ddc9;background:#fffdf8;font-size:16px;display:flex;align-items:center;justify-content:center;margin-top:4px">🔔</div>
+    </div>
+    <div style="margin:12px 22px 0;font:400 12px 'Karla',sans-serif;color:#a4906f">{{ t3aProgress }}</div>
+    <div style="margin:8px 22px 0;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:6px">
+      <sc-for list="{{ t3aTasks }}" as="k" hint-placeholder-count="5">
+        <div style="{{ k.rowStyle }}">
+          <button onClick="{{ k.toggle }}" style="{{ k.boxStyle }}">{{ k.check }}</button>
+          <div style="flex:1;min-width:0">
+            <div style="{{ k.txtStyle }}">{{ k.txt }}</div>
+            <div style="display:flex;gap:6px;margin-top:3px;align-items:center">
+              <sc-if value="{{ k.hasDue }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#b4573e;background:rgba(180,87,62,.1);padding:2px 7px;border-radius:999px">{{ k.due }}</span></sc-if>
+              <sc-if value="{{ k.rec }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#8a7a6a">↻ weekly</span></sc-if>
+              <sc-if value="{{ k.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#a4906f">{{ k.sub }}</span></sc-if>
+            </div>
+          </div>
+          <div style="{{ k.priStyle }}"></div>
+        </div>
+      </sc-for>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px dashed #d8c8a8;border-radius:14px">
+        <span style="color:#b4573e;font:600 15px 'Karla',sans-serif">+</span>
+        <input placeholder="Add to today…" value="{{ t3aNew }}" onChange="{{ t3aOnNew }}" onKeyDown="{{ t3aOnKey }}" style="flex:1;border:none;background:transparent;font:400 14px 'Karla',sans-serif;color:#2e2620">
+      </div>
+    </div>
+    <div style="margin:12px 22px 14px;background:#fffdf8;border:1px solid #e8ddc9;border-radius:16px;box-shadow:0 2px 10px rgba(120,90,50,.06);padding:0 0 4px">
+      <div style="padding:12px 16px 0;font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f">The day's words</div>
+      <textarea placeholder="How did it all go?" style="width:100%;box-sizing:border-box;height:86px;border:none;background:transparent;resize:none;padding:8px 16px;font:400 15px/1.6 'Newsreader',serif;color:#2e2620"></textarea>
+    </div>
+  </div>
+</x-import>
+</div>
+
+<!-- ============ 3b: Migration ============ -->
+<div class="dv-opt" id="3b">
+<div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a>Migration — bullet-journal pages; tap a bullet to cycle: open ✕ done › moved to tomorrow</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" title="" hint-size="430px,880px">
+  <div data-screen-label="3b Migration" style="display:flex;flex-direction:column;height:100%;background:#f6efe3;font-family:'Karla',sans-serif;color:#2e2620">
+    <div style="padding:14px 22px 4px;display:flex;align-items:center;justify-content:space-between">
+      <button onClick="{{ t3bPrev }}" style="{{ t3bPrevStyle }}">‹</button>
+      <div style="text-align:center">
+        <div style="font:500 24px/1.1 'Newsreader',serif">{{ t3bDayName }}</div>
+        <div style="font:600 10px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a4906f;margin-top:2px">{{ t3bDayDate }}</div>
+      </div>
+      <button onClick="{{ t3bNext }}" style="{{ t3bNextStyle }}">›</button>
+    </div>
+    <div style="margin:10px 22px 0;flex:1;background:#fffdf8;border:1px solid #e8ddc9;border-radius:16px;box-shadow:0 2px 10px rgba(120,90,50,.06);padding:16px 4px;overflow:hidden;position:relative">
+      <div style="position:absolute;left:46px;top:12px;bottom:12px;width:1px;background:#f0e3cb"></div>
+      <sc-for list="{{ t3bItems }}" as="b" hint-placeholder-count="7">
+        <div style="display:flex;align-items:flex-start;gap:0;padding:7px 16px 7px 0">
+          <button onClick="{{ b.cycle }}" style="{{ b.bulletStyle }}">{{ b.glyph }}</button>
+          <div style="{{ b.txtStyle }}">{{ b.txt }}</div>
+        </div>
+      </sc-for>
+      <div style="padding:10px 16px 0 58px;font:italic 400 12.5px 'Karla',sans-serif;color:#c3b394">• task &nbsp; ✕ done &nbsp; › moved &nbsp; — note</div>
+    </div>
+    <div style="display:flex;gap:8px;margin:12px 22px 14px">
+      <div style="flex:1;text-align:center;font:600 12px 'Karla',sans-serif;color:#8a7a6a;padding:11px;border-radius:12px;border:1px solid #e0d4bd;background:#fffdf8">— add a note</div>
+      <div style="flex:1;text-align:center;font:700 12px 'Karla',sans-serif;color:#f6efe1;padding:11px;border-radius:12px;background:#2e2620">• add a task</div>
+    </div>
+  </div>
+</x-import>
+</div>
+
+<!-- ============ 3c: Shelves ============ -->
+<div class="dv-opt" id="3c">
+<div class="dv-olabel"><a class="dv-oid" href="#3c">3c</a>Shelves — projects as shelves; Today gathers what's due across them</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" title="" hint-size="430px,880px">
+  <div data-screen-label="3c Shelves" style="display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#fbf7ee 0%,#f4ecdc 100%);font-family:'Karla',sans-serif;color:#2e2620">
+    <div style="padding:14px 22px 0">
+      <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b4573e">Friday · July 4</div>
+      <div style="font:500 28px/1.15 'Newsreader',serif">On the desk today</div>
+    </div>
+    <div style="display:flex;gap:8px;margin:12px 22px 0;overflow:hidden">
+      <sc-for list="{{ t3cToday }}" as="q" hint-placeholder-count="3">
+        <div style="{{ q.cardStyle }}">
+          <div style="font:600 9.5px 'Karla',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:{{ q.color }}">{{ q.proj }}</div>
+          <div style="font:500 13px/1.35 'Newsreader',serif;margin-top:3px">{{ q.txt }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="flex:1;overflow:hidden;margin-top:14px;display:flex;flex-direction:column;gap:10px;padding:0 22px">
+      <sc-for list="{{ t3cShelves }}" as="p" hint-placeholder-count="3">
+        <div style="{{ p.shelfStyle }}">
+          <div onClick="{{ p.open }}" style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 16px">
+            <div style="width:10px;height:10px;border-radius:3px;background:{{ p.color }}"></div>
+            <div style="font:500 17px 'Newsreader',serif;flex:1">{{ p.name }}</div>
+            <div style="display:flex;gap:3px">
+              <sc-for list="{{ p.dots }}" as="dt" hint-placeholder-count="4"><div style="{{ dt.s }}"></div></sc-for>
+            </div>
+            <div style="font:400 11px 'Karla',sans-serif;color:#a4906f;width:34px;text-align:right">{{ p.count }}</div>
+          </div>
+          <sc-if value="{{ p.isOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 16px 12px;display:flex;flex-direction:column;gap:2px">
+              <sc-for list="{{ p.tasks }}" as="k" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #f4ecdc">
+                  <button onClick="{{ k.toggle }}" style="{{ k.boxStyle }}">{{ k.check }}</button>
+                  <div style="{{ k.txtStyle }}">{{ k.txt }}</div>
+                  <sc-if value="{{ k.hasDue }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px 'Karla',sans-serif;color:#b4573e">{{ k.due }}</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin:10px 22px 14px;background:#f1e6d2;border-radius:14px;padding:11px 16px;font:italic 400 14px/1.45 'Newsreader',serif;color:#6e5b44">Tonight's note: the garden shelf finally feels under control.</div>
+  </div>
+</x-import>
+</div>
+
+<!-- ============ 3d: AWS reworked ============ -->
+<div class="dv-opt" id="3d">
+<div class="dv-olabel"><a class="dv-oid" href="#3d">3d</a>AWS architecture, reworked for todos — same serverless spine, new data + scheduling duties</div>
+<div class="dv-card" data-screen-label="3d AWS todos architecture" style="width:1080px;background:#fbf7ee;padding:36px 40px 32px">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
+    <div style="font:500 24px 'Newsreader',serif;color:#2e2620">Ember (todos) on AWS</div>
+    <div style="font:600 10px ui-monospace,monospace;letter-spacing:.1em;color:#a4906f">SAME STACK AS <a class="dv-oid" href="#1d" style="color:#b4573e">1d</a> · ONLY DATA + SCHEDULING CHANGE</div>
+  </div>
+  <div style="font:400 13px/1.5 'Karla',sans-serif;color:#8a7a6a;margin-bottom:24px">The delivery spine is unchanged (CloudFront + S3 app, Cognito, API Gateway → Lambda). Todos change what lives in DynamoDB and make EventBridge do real work.</div>
+  <div style="display:flex;align-items:stretch;gap:14px;justify-content:center">
+    <div style="flex:1;border:1.5px solid #d8c8a8;border-radius:14px;background:#fff;padding:16px">
+      <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#a4906f">DATA · DYNAMODB</div>
+      <div style="font:700 14px 'Karla',sans-serif;color:#2e2620;margin:4px 0 8px">One table, three shapes</div>
+      <div style="font:400 12px/1.7 'Karla',sans-serif;color:#8a7a6a">
+        <b style="color:#2e2620">Task</b> — PK user · SK task-id; project, due, priority, subtasks, recurrence rule<br>
+        <b style="color:#2e2620">Day note</b> — PK user · SK date (journal text, mood)<br>
+        <b style="color:#2e2620">Project</b> — name, color, order<br>
+        GSI on due date → "what's due today" in one query
+      </div>
+    </div>
+    <div style="flex:1;border:1.5px solid #b4573e;border-radius:14px;background:#fdf3ec;padding:16px">
+      <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#b4573e">SCHEDULING · EVENTBRIDGE</div>
+      <div style="font:700 14px 'Karla',sans-serif;color:#2e2620;margin:4px 0 8px">Two jobs now</div>
+      <div style="font:400 12px/1.7 'Karla',sans-serif;color:#8a7a6a">
+        <b style="color:#2e2620">Nightly roll-over</b> — one cron Lambda: materialize recurring tasks, migrate unfinished ones to today (powers <a class="dv-oid" href="#3b">3b</a>)<br>
+        <b style="color:#2e2620">Due-date alerts</b> — per-task one-shot schedules → notifier Lambda → SNS push ("Water the tomatoes is due")
+      </div>
+    </div>
+    <div style="flex:1;border:1.5px solid #d8c8a8;border-radius:14px;background:#fff;padding:16px">
+      <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#a4906f">UNCHANGED SPINE</div>
+      <div style="font:700 14px 'Karla',sans-serif;color:#2e2620;margin:4px 0 8px">From <a class="dv-oid" href="#1d">1d</a></div>
+      <div style="font:400 12px/1.7 'Karla',sans-serif;color:#8a7a6a">
+        CloudFront + S3 → static app<br>
+        Cognito → sign-in, JWTs<br>
+        API Gateway → Lambda CRUD<br>
+        S3 photos (day notes keep attachments)<br>
+        Deploy: one CDK stack, GitHub Actions
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "build out <a class="dv-oid" href="#3a">3a</a> with working tabs like <a class="dv-oid" href="#2a">2a</a>" · "merge <a class="dv-oid" href="#3b">3b</a>'s bullets into <a class="dv-oid" href="#3a">3a</a>" · "add a week view"</p>
+</section>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Paper Desk (<a class="dv-oid" href="#1a">1a</a>) built out — working tabs: Today · Timeline · Search</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Full prototype — tap the bottom tabs; moods, prompts, search and month grid all work</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" title="" hint-size="430px,880px">
+  <div data-screen-label="2a Paper Desk prototype" style="display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#fbf7ee 0%,#f6efe1 100%);font-family:'Karla',sans-serif;color:#2e2620;position:relative">
+
+    <!-- TODAY -->
+    <sc-if value="{{ tabToday }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+        <div style="padding:14px 22px 0;display:flex;align-items:flex-start;justify-content:space-between">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b4573e">Friday · July 4</div>
+            <div style="font:500 30px/1.15 'Newsreader',serif">Good evening, Sam</div>
+          </div>
+          <button onClick="{{ openReminders }}" style="{{ bellStyle }}">🔔<sc-if value="{{ remindOn }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#b4573e;border:1.5px solid #fbf7ee"></span></sc-if></button>
+        </div>
+        <div style="margin:16px 22px 0;padding:14px 16px;background:#f1e6d2;border-radius:14px;display:flex;gap:12px;align-items:flex-start">
+          <div style="flex:1;font:italic 500 16px/1.45 'Newsreader',serif;color:#6e5b44">{{ promptA }}</div>
+          <button onClick="{{ shufflePrompt }}" style="border:none;background:rgba(180,87,62,.12);color:#b4573e;font:600 11px 'Karla',sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap">↻ new</button>
+        </div>
+        <div style="margin:14px 22px 0;flex:1;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e8ddc9;border-radius:16px;box-shadow:0 2px 10px rgba(120,90,50,.06);overflow:hidden">
+          <textarea placeholder="Start writing…" onChange="{{ onDraftA }}" style="flex:1;border:none;background:transparent;resize:none;padding:18px;font:400 17px/1.65 'Newsreader',serif;color:#2e2620"></textarea>
+          <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #f0e7d6">
+            <div style="width:34px;height:34px;border-radius:10px;background:repeating-linear-gradient(45deg,#efe6d4 0 4px,#f7f0e2 4px 8px);display:flex;align-items:center;justify-content:center;font:500 14px 'Karla',sans-serif;color:#a4906f;cursor:pointer">+</div>
+            <div style="font:400 12px 'Karla',sans-serif;color:#a4906f">add a photo</div>
+            <div style="flex:1"></div>
+            <div style="font:400 12px 'Karla',sans-serif;color:#c3b394">{{ wordCountA }}</div>
+          </div>
+        </div>
+        <div style="padding:14px 22px 4px">
+          <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f;margin-bottom:8px">How did today feel?</div>
+          <div style="display:flex;gap:8px">
+            <sc-for list="{{ moodsA }}" as="m" hint-placeholder-count="5">
+              <button onClick="{{ m.select }}" style="{{ m.chipStyle }}">{{ m.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- TIMELINE -->
+    <sc-if value="{{ tabTimeline }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+        <div style="padding:14px 22px 8px;display:flex;align-items:baseline;justify-content:space-between">
+          <div style="font:500 30px/1.15 'Newsreader',serif">July</div>
+          <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a4906f">{{ entryCount }} entries</div>
+        </div>
+        <div style="margin:4px 22px 0;background:#fffdf8;border:1px solid #e8ddc9;border-radius:16px;padding:14px 12px 10px">
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px">
+            <div style="text-align:center;font:600 9px 'Karla',sans-serif;color:#c3b394">M</div><div style="text-align:center;font:600 9px 'Karla',sans-serif;color:#c3b394">T</div><div style="text-align:center;font:600 9px 'Karla',sans-serif;color:#c3b394">W</div><div style="text-align:center;font:600 9px 'Karla',sans-serif;color:#c3b394">T</div><div style="text-align:center;font:600 9px 'Karla',sans-serif;color:#c3b394">F</div><div style="text-align:center;font:600 9px 'Karla',sans-serif;color:#c3b394">S</div><div style="text-align:center;font:600 9px 'Karla',sans-serif;color:#c3b394">S</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">
+            <sc-for list="{{ calDays }}" as="d" hint-placeholder-count="35">
+              <div onClick="{{ d.pick }}" style="{{ d.cellStyle }}">{{ d.num }}<sc-if value="{{ d.hasDot }}" hint-placeholder-val="{{ false }}"><div style="{{ d.dotStyle }}"></div></sc-if></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:1;overflow:hidden;margin-top:10px">
+          <sc-for list="{{ timelineList }}" as="e" hint-placeholder-count="3">
+            <div onClick="{{ e.toggle }}" style="{{ e.cardStyle }}">
+              <div style="display:flex;align-items:baseline;gap:8px">
+                <div style="width:9px;height:9px;border-radius:50%;background:{{ e.moodColor }};flex:none;position:relative;top:-1px"></div>
+                <div style="font:600 10px 'Karla',sans-serif;color:#a4906f;width:44px;flex:none">{{ e.day }}</div>
+                <div style="font:500 16px/1.3 'Newsreader',serif;flex:1">{{ e.title }}</div>
+              </div>
+              <sc-if value="{{ e.open }}" hint-placeholder-val="{{ false }}">
+                <div style="font:400 14px/1.6 'Newsreader',serif;color:#5c4f3e;margin:8px 0 0 61px">{{ e.body }}</div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- SEARCH -->
+    <sc-if value="{{ tabSearch }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+        <div style="padding:14px 22px 0">
+          <div style="font:500 30px/1.15 'Newsreader',serif">Find a moment</div>
+        </div>
+        <div style="margin:14px 22px 0;display:flex;align-items:center;gap:10px;background:#fffdf8;border:1px solid #e8ddc9;border-radius:999px;padding:11px 16px;box-shadow:0 2px 8px rgba(120,90,50,.06)">
+          <div style="font:400 14px 'Karla',sans-serif;color:#c3b394">⌕</div>
+          <input placeholder="Search words, moods, tags…" onChange="{{ onQuery }}" value="{{ query }}" style="flex:1;border:none;background:transparent;font:400 15px 'Karla',sans-serif;color:#2e2620">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px 0">
+          <sc-for list="{{ tagChips }}" as="t" hint-placeholder-count="5">
+            <button onClick="{{ t.pick }}" style="{{ t.chipStyle }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <div style="flex:1;overflow:hidden;margin-top:12px">
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;padding:40px 30px;font:italic 400 16px/1.5 'Newsreader',serif;color:#a4906f">Nothing yet — try "garden" or a mood.</div>
+          </sc-if>
+          <sc-for list="{{ searchResults }}" as="e" hint-placeholder-count="3">
+            <div style="margin:0 22px 10px;background:#fffdf8;border:1px solid #eee3ce;border-radius:14px;padding:12px 14px">
+              <div style="display:flex;align-items:baseline;gap:8px">
+                <div style="font:600 10px 'Karla',sans-serif;color:#a4906f">{{ e.day }}</div>
+                <div style="font:500 15px/1.3 'Newsreader',serif;flex:1">{{ e.title }}</div>
+                <div style="font:500 10px 'Karla',sans-serif;color:{{ e.moodColor }}">{{ e.mood }}</div>
+              </div>
+              <div style="font:400 13px/1.55 'Newsreader',serif;color:#8a7a6a;margin-top:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">{{ e.body }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- tab bar -->
+    <div style="display:flex;gap:6px;justify-content:center;align-items:center;padding:10px 22px 8px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button>
+      </sc-for>
+    </div>
+
+    <!-- REMINDERS SHEET -->
+    <sc-if value="{{ remindersOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeReminders }}" style="position:absolute;inset:0;background:rgba(46,38,32,.35);backdrop-filter:blur(2px)"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:#fffdf8;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(60,40,20,.18);padding:20px 22px 26px">
+        <div style="width:36px;height:4px;border-radius:2px;background:#e0d4bd;margin:0 auto 16px"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div style="font:500 22px 'Newsreader',serif">Writing reminder</div>
+          <button onClick="{{ toggleRemind }}" style="{{ remindToggleStyle }}"><span style="{{ remindKnobStyle }}"></span></button>
+        </div>
+        <div style="font:400 13px/1.5 'Karla',sans-serif;color:#8a7a6a;margin-bottom:18px">{{ remindSummary }}</div>
+        <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f;margin-bottom:8px">Time</div>
+        <div style="display:flex;gap:8px;margin-bottom:18px">
+          <sc-for list="{{ remindTimes }}" as="rt" hint-placeholder-count="4">
+            <button onClick="{{ rt.pick }}" style="{{ rt.style }}">{{ rt.label }}</button>
+          </sc-for>
+        </div>
+        <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f;margin-bottom:8px">Days</div>
+        <div style="display:flex;gap:6px;margin-bottom:20px">
+          <sc-for list="{{ remindDays }}" as="rd" hint-placeholder-count="7">
+            <button onClick="{{ rd.pick }}" style="{{ rd.style }}">{{ rd.label }}</button>
+          </sc-for>
+        </div>
+        <button onClick="{{ closeReminders }}" style="width:100%;border:none;cursor:pointer;background:#2e2620;color:#f6efe1;font:700 14px 'Karla',sans-serif;padding:14px 0;border-radius:14px">Done</button>
+      </div>
+    </sc-if>
+  </div>
+</x-import>
+</div>
+
+</div>
+<p class="dv-next">Try next: "add an entry-detail screen" · "onboarding + sign-in screens" · "bring the ember dial from <a class="dv-oid" href="#1c">1c</a> into the mood row"</p>
+</section>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Ember — a warm &amp; cozy journal · 3 app directions + AWS architecture</span></div>
+<div class="dv-opts">
+
+<!-- ============ 1a: Paper Desk ============ -->
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Paper Desk — classic cozy: prompt, entry editor, mood chips</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" title="" hint-size="430px,880px">
+  <div data-screen-label="1a Paper Desk" style="display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#fbf7ee 0%,#f6efe1 100%);font-family:'Karla',sans-serif;color:#2e2620">
+    <div style="padding:14px 22px 0;display:flex;flex-direction:column;gap:2px">
+      <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b4573e">Friday · July 4</div>
+      <div style="font:500 30px/1.15 'Newsreader',serif">Good evening, Sam</div>
+    </div>
+    <div style="margin:16px 22px 0;padding:14px 16px;background:#f1e6d2;border-radius:14px;display:flex;gap:12px;align-items:flex-start">
+      <div style="flex:1;font:italic 500 16px/1.45 'Newsreader',serif;color:#6e5b44">{{ promptA }}</div>
+      <button onClick="{{ shufflePrompt }}" style="border:none;background:rgba(180,87,62,.12);color:#b4573e;font:600 11px 'Karla',sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap">↻ new</button>
+    </div>
+    <div style="margin:14px 22px 0;flex:1;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e8ddc9;border-radius:16px;box-shadow:0 2px 10px rgba(120,90,50,.06);overflow:hidden">
+      <textarea placeholder="Start writing…" onChange="{{ onDraftA }}" style="flex:1;border:none;background:transparent;resize:none;padding:18px;font:400 17px/1.65 'Newsreader',serif;color:#2e2620"></textarea>
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #f0e7d6">
+        <div style="width:34px;height:34px;border-radius:10px;background:repeating-linear-gradient(45deg,#efe6d4 0 4px,#f7f0e2 4px 8px);display:flex;align-items:center;justify-content:center;font:500 14px 'Karla',sans-serif;color:#a4906f;cursor:pointer">+</div>
+        <div style="font:400 12px 'Karla',sans-serif;color:#a4906f">add a photo</div>
+        <div style="flex:1"></div>
+        <div style="font:400 12px 'Karla',sans-serif;color:#c3b394">{{ wordCountA }}</div>
+      </div>
+    </div>
+    <div style="padding:14px 22px 4px">
+      <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a4906f;margin-bottom:8px">How did today feel?</div>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ moodsA }}" as="m" hint-placeholder-count="5">
+          <button onClick="{{ m.select }}" style="{{ m.chipStyle }}">{{ m.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;gap:24px;justify-content:center;align-items:center;padding:12px 0 8px">
+      <div style="font:600 12px 'Karla',sans-serif;color:#b4573e;border-bottom:2px solid #b4573e;padding-bottom:3px">Today</div>
+      <div style="font:500 12px 'Karla',sans-serif;color:#a4906f">Timeline</div>
+      <div style="font:500 12px 'Karla',sans-serif;color:#a4906f">Search</div>
+    </div>
+  </div>
+</x-import>
+</div>
+
+<!-- ============ 1b: The Thread ============ -->
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>The Thread — timeline as a woven thread; tap a knot to open the day</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" title="" hint-size="430px,880px">
+  <div data-screen-label="1b The Thread" style="display:flex;flex-direction:column;height:100%;background:#f6efe3;font-family:'Karla',sans-serif;color:#2e2620">
+    <div style="padding:14px 24px 6px;display:flex;align-items:baseline;justify-content:space-between">
+      <div style="font:500 28px/1.1 'Newsreader',serif">July</div>
+      <div style="font:600 11px 'Karla',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a4906f">4 entries</div>
+    </div>
+    <div style="flex:1;overflow:hidden;position:relative;padding:6px 0 0">
+      <div style="position:absolute;left:47px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,#d8c8a8 8%,#d8c8a8 92%,transparent)"></div>
+      <sc-for list="{{ threadEntries }}" as="e" hint-placeholder-count="4">
+        <div onClick="{{ e.toggle }}" style="{{ e.rowStyle }}">
+          <div style="width:56px;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:4px">
+            <div style="{{ e.knotStyle }}"></div>
+            <div style="font:600 10px 'Karla',sans-serif;color:#a4906f">{{ e.day }}</div>
+          </div>
+          <div style="flex:1;padding:2px 20px 2px 4px">
+            <div style="display:flex;align-items:baseline;gap:8px">
+              <div style="font:500 17px/1.3 'Newsreader',serif">{{ e.title }}</div>
+              <div style="font:500 10px 'Karla',sans-serif;color:{{ e.moodColor }}">{{ e.mood }}</div>
+            </div>
+            <sc-if value="{{ e.open }}" hint-placeholder-val="{{ false }}">
+              <div style="font:400 14px/1.6 'Newsreader',serif;color:#5c4f3e;margin-top:6px">{{ e.body }}</div>
+              <div style="margin-top:10px;height:84px;border-radius:12px;background:repeating-linear-gradient(45deg,#ece1cc 0 5px,#f4ecdc 5px 10px);display:flex;align-items:center;justify-content:center;font:500 10px ui-monospace,monospace;color:#a4906f">photo · picnic-04.jpg</div>
+            </sc-if>
+            <sc-if value="{{ e.closed }}" hint-placeholder-val="{{ true }}">
+              <div style="font:400 13px/1.5 'Newsreader',serif;color:#9c8b71;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:250px">{{ e.body }}</div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin:10px 22px 10px;display:flex;align-items:center;gap:10px;background:#fffdf8;border:1px solid #e8ddc9;border-radius:999px;padding:10px 16px;box-shadow:0 2px 8px rgba(120,90,50,.08)">
+      <div style="font:400 14px 'Karla',sans-serif;color:#b3a184;flex:1">Search moments, moods, tags…</div>
+      <div style="width:26px;height:26px;border-radius:50%;background:#b4573e;color:#fff;display:flex;align-items:center;justify-content:center;font:600 15px 'Karla',sans-serif">+</div>
+    </div>
+  </div>
+</x-import>
+</div>
+
+<!-- ============ 1c: Emberlight ============ -->
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Emberlight — dark, candle-lit; the mood dial tunes the room</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" title="" hint-size="430px,880px">
+  <div data-screen-label="1c Emberlight" style="display:flex;flex-direction:column;height:100%;background:{{ emberBg }};font-family:'Karla',sans-serif;color:#f3e9da;transition:background 600ms ease">
+    <div style="padding:18px 24px 0;text-align:center">
+      <div style="font:600 10px 'Karla',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,233,218,.45)">Friday · July 4 · 9:41 pm</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 0 8px">
+      <div style="{{ emberGlowStyle }}"></div>
+      <div style="font:500 26px/1.2 'Newsreader',serif;margin-top:14px">{{ emberMoodLabel }}</div>
+      <div style="font:400 12px 'Karla',sans-serif;color:rgba(243,233,218,.5)">slide the ember to match your evening</div>
+    </div>
+    <div style="padding:6px 34px 0">
+      <input type="range" min="0" max="100" value="{{ emberVal }}" onChange="{{ onEmber }}" style="width:100%;accent-color:#e08a5c;cursor:pointer">
+      <div style="display:flex;justify-content:space-between;font:500 10px 'Karla',sans-serif;color:rgba(243,233,218,.4);margin-top:2px"><span>heavy</span><span>steady</span><span>glowing</span></div>
+    </div>
+    <div style="margin:22px 24px 0;flex:1;display:flex;flex-direction:column;background:rgba(255,248,236,.05);border:1px solid rgba(255,248,236,.12);border-radius:18px;overflow:hidden">
+      <div style="padding:14px 18px 0;font:italic 400 15px/1.5 'Newsreader',serif;color:rgba(243,233,218,.55)">What's one small thing that kept you going today?</div>
+      <textarea placeholder="Write by the ember…" style="flex:1;border:none;background:transparent;resize:none;padding:12px 18px 18px;font:400 16px/1.7 'Newsreader',serif;color:#f3e9da"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;padding:14px 24px 8px">
+      <div style="flex:1;text-align:center;font:600 12px 'Karla',sans-serif;color:rgba(243,233,218,.45);padding:10px;border-radius:12px;border:1px solid rgba(255,248,236,.12)">🏷 tags</div>
+      <div style="flex:1;text-align:center;font:600 12px 'Karla',sans-serif;color:rgba(243,233,218,.45);padding:10px;border-radius:12px;border:1px solid rgba(255,248,236,.12)">photo</div>
+      <div style="flex:2;text-align:center;font:700 12px 'Karla',sans-serif;color:#241a12;padding:10px;border-radius:12px;background:#e08a5c">Seal tonight's page</div>
+    </div>
+  </div>
+</x-import>
+</div>
+
+<!-- ============ 1d: AWS architecture ============ -->
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>AWS deployment architecture — serverless, pay-per-use (fits a side project)</div>
+<div class="dv-card" data-screen-label="1d AWS architecture" style="width:1080px;background:#fbf7ee;padding:36px 40px 32px">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
+    <div style="font:500 24px 'Newsreader',serif;color:#2e2620">Ember on AWS</div>
+    <div style="font:600 10px ui-monospace,monospace;letter-spacing:.1em;color:#a4906f">SERVERLESS · ~$0–5/MO AT PERSONAL SCALE</div>
+  </div>
+  <div style="font:400 13px/1.5 'Karla',sans-serif;color:#8a7a6a;margin-bottom:26px">Static app on S3 + CloudFront; Cognito auth; API Gateway → Lambda → DynamoDB; photos straight to S3 via pre-signed URLs.</div>
+  <div style="display:flex;align-items:stretch;gap:0;justify-content:center">
+
+    <!-- col: client -->
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div style="width:140px;border:1.5px solid #d8c8a8;border-radius:14px;background:#fff;padding:14px 12px;text-align:center">
+        <div style="font:700 13px 'Karla',sans-serif;color:#2e2620">You</div>
+        <div style="font:400 11px/1.4 'Karla',sans-serif;color:#8a7a6a;margin-top:2px">phone / browser<br>(the app itself)</div>
+      </div>
+    </div>
+
+    <!-- arrow -->
+    <div style="display:flex;align-items:center;padding:0 4px"><div style="font:600 13px 'Karla',sans-serif;color:#b4573e;background:#f6ecdd;border-radius:999px;padding:4px 10px;white-space:nowrap">https →</div></div>
+
+    <!-- col: edge -->
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <div style="width:170px;border:1.5px solid #2e2620;border-radius:14px;background:#2e2620;color:#f6efe1;padding:14px 12px;text-align:center">
+        <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#d8b590">EDGE</div>
+        <div style="font:700 13px 'Karla',sans-serif;margin-top:3px">CloudFront</div>
+        <div style="font:400 11px/1.4 'Karla',sans-serif;color:rgba(246,239,225,.65)">CDN + TLS, one domain via Route 53</div>
+      </div>
+      <div style="width:170px;border:1.5px dashed #c9b795;border-radius:14px;background:#fff;padding:12px;text-align:center">
+        <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#a4906f">AUTH</div>
+        <div style="font:700 13px 'Karla',sans-serif;color:#2e2620;margin-top:3px">Cognito</div>
+        <div style="font:400 11px/1.4 'Karla',sans-serif;color:#8a7a6a">sign-in, issues JWTs</div>
+      </div>
+    </div>
+
+    <!-- arrow -->
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 4px">
+      <div style="font:600 12px 'Karla',sans-serif;color:#b4573e;background:#f6ecdd;border-radius:999px;padding:4px 10px;white-space:nowrap">/ →</div>
+      <div style="font:600 12px 'Karla',sans-serif;color:#b4573e;background:#f6ecdd;border-radius:999px;padding:4px 10px;white-space:nowrap">/api →</div>
+    </div>
+
+    <!-- col: static + api -->
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <div style="width:180px;border:1.5px solid #d8c8a8;border-radius:14px;background:#fff;padding:14px 12px;text-align:center">
+        <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#a4906f">STATIC SITE</div>
+        <div style="font:700 13px 'Karla',sans-serif;color:#2e2620;margin-top:3px">S3 bucket</div>
+        <div style="font:400 11px/1.4 'Karla',sans-serif;color:#8a7a6a">HTML / JS / CSS bundle</div>
+      </div>
+      <div style="width:180px;border:1.5px solid #d8c8a8;border-radius:14px;background:#fff;padding:14px 12px;text-align:center">
+        <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#a4906f">API</div>
+        <div style="font:700 13px 'Karla',sans-serif;color:#2e2620;margin-top:3px">API Gateway</div>
+        <div style="font:400 11px/1.4 'Karla',sans-serif;color:#8a7a6a">validates Cognito JWT</div>
+      </div>
+    </div>
+
+    <!-- arrow -->
+    <div style="display:flex;flex-direction:column;justify-content:flex-end;padding:0 4px 26px"><div style="font:600 13px 'Karla',sans-serif;color:#b4573e;background:#f6ecdd;border-radius:999px;padding:4px 10px">→</div></div>
+
+    <!-- col: compute -->
+    <div style="display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:0">
+      <div style="width:170px;border:1.5px solid #b4573e;border-radius:14px;background:#fdf3ec;padding:14px 12px;text-align:center">
+        <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#b4573e">COMPUTE</div>
+        <div style="font:700 13px 'Karla',sans-serif;color:#2e2620;margin-top:3px">Lambda</div>
+        <div style="font:400 11px/1.4 'Karla',sans-serif;color:#8a7a6a">entries CRUD · search · pre-signed photo URLs</div>
+      </div>
+    </div>
+
+    <!-- arrow -->
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 4px">
+      <div style="font:600 12px 'Karla',sans-serif;color:#b4573e;background:#f6ecdd;border-radius:999px;padding:4px 10px;white-space:nowrap">→</div>
+      <div style="font:600 12px 'Karla',sans-serif;color:#b4573e;background:#f6ecdd;border-radius:999px;padding:4px 10px;white-space:nowrap">→</div>
+    </div>
+
+    <!-- col: data -->
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <div style="width:180px;border:1.5px solid #d8c8a8;border-radius:14px;background:#fff;padding:14px 12px;text-align:center">
+        <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#a4906f">DATA</div>
+        <div style="font:700 13px 'Karla',sans-serif;color:#2e2620;margin-top:3px">DynamoDB</div>
+        <div style="font:400 11px/1.4 'Karla',sans-serif;color:#8a7a6a">entries, moods, tags<br>PK user · SK date</div>
+      </div>
+      <div style="width:180px;border:1.5px solid #d8c8a8;border-radius:14px;background:#fff;padding:14px 12px;text-align:center">
+        <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#a4906f">MEDIA</div>
+        <div style="font:700 13px 'Karla',sans-serif;color:#2e2620;margin-top:3px">S3 photos</div>
+        <div style="font:400 11px/1.4 'Karla',sans-serif;color:#8a7a6a">uploads via pre-signed URL, private</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:22px;padding:16px 18px;border:1.5px dashed #c9b795;border-radius:14px;background:rgba(255,253,248,.6);display:flex;align-items:center;gap:14px">
+    <div style="font:600 9px ui-monospace,monospace;letter-spacing:.12em;color:#b4573e;writing-mode:vertical-rl;transform:rotate(180deg)">REMINDERS</div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap">
+      <div style="border:1.5px solid #d8c8a8;border-radius:12px;background:#fff;padding:10px 14px;text-align:center">
+        <div style="font:700 12.5px 'Karla',sans-serif;color:#2e2620">EventBridge Scheduler</div>
+        <div style="font:400 11px 'Karla',sans-serif;color:#8a7a6a">one schedule per user · "9:00 pm Mon–Fri"</div>
+      </div>
+      <div style="font:600 12px 'Karla',sans-serif;color:#b4573e;background:#f6ecdd;border-radius:999px;padding:4px 10px">fires →</div>
+      <div style="border:1.5px solid #b4573e;border-radius:12px;background:#fdf3ec;padding:10px 14px;text-align:center">
+        <div style="font:700 12.5px 'Karla',sans-serif;color:#2e2620">Lambda (notifier)</div>
+        <div style="font:400 11px 'Karla',sans-serif;color:#8a7a6a">skips you if today's page is already written</div>
+      </div>
+      <div style="font:600 12px 'Karla',sans-serif;color:#b4573e;background:#f6ecdd;border-radius:999px;padding:4px 10px">→</div>
+      <div style="border:1.5px solid #d8c8a8;border-radius:12px;background:#fff;padding:10px 14px;text-align:center">
+        <div style="font:700 12.5px 'Karla',sans-serif;color:#2e2620">SNS → push / email</div>
+        <div style="font:400 11px 'Karla',sans-serif;color:#8a7a6a">"How was today?" · deep-links to the editor</div>
+      </div>
+    </div>
+    <div style="font:400 10.5px/1.5 'Karla',sans-serif;color:#a4906f;width:150px">The app saves the reminder time via the API; Lambda writes the schedule to EventBridge.</div>
+  </div>
+
+  <div style="display:flex;gap:22px;margin-top:22px;padding-top:16px;border-top:1px solid #eadfca">
+    <div style="flex:1;font:400 11.5px/1.55 'Karla',sans-serif;color:#8a7a6a"><b style="color:#2e2620">Deploy:</b> one CDK/SAM stack; `git push` → GitHub Actions builds the bundle, syncs to S3, invalidates CloudFront.</div>
+    <div style="flex:1;font:400 11.5px/1.55 'Karla',sans-serif;color:#8a7a6a"><b style="color:#2e2620">Why serverless:</b> no idle servers to pay for or patch — a personal journal costs pennies and scales if it ever needs to.</div>
+    <div style="flex:1;font:400 11.5px/1.55 'Karla',sans-serif;color:#8a7a6a"><b style="color:#2e2620">Privacy:</b> everything private by default; S3 buckets blocked from public access, photos only reachable through short-lived URLs.</div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "make <a class="dv-oid" href="#1a">1a</a>'s timeline tab work" · "bring <a class="dv-oid" href="#1c">1c</a>'s ember dial into <a class="dv-oid" href="#1a">1a</a>" · "add cost estimates to <a class="dv-oid" href="#1d">1d</a>"</p>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    moodA: 2,
+    promptIdx: 0,
+    draftA: '',
+    openThread: 1,
+    emberVal: 62,
+    tab: 'today',
+    remindersOpen: false,
+    remindOn: true,
+    remindTime: '9:00 pm',
+    remindDayFlags: [true, true, true, true, true, false, false],
+    t3aTasks: [
+      { txt: 'Water the tomatoes', done: true, pri: 2, due: '', rec: true, proj: 'Garden', moved: false, subs: [] },
+      { txt: 'Fix the deploy pipeline', done: false, pri: 3, due: 'today', rec: false, proj: 'Side project', moved: false, subs: [
+        { txt: 'Reproduce the failing build', done: true },
+        { txt: 'Pin the node version', done: true },
+        { txt: 'Fix the S3 sync step', done: false },
+        { txt: 'Add a smoke test', done: false }
+      ]},
+      { txt: 'Buy sparklers before the store closes', done: false, pri: 3, due: '6 pm', rec: false, proj: 'Home', moved: false, subs: [] },
+      { txt: 'Call about the fence quote', done: false, pri: 1, due: '', rec: false, proj: 'Home', moved: false, subs: [] },
+      { txt: 'Prep picnic basket', done: true, pri: 2, due: '', rec: false, proj: 'Home', moved: false, subs: [
+        { txt: 'Sandwiches', done: true },
+        { txt: 'Thermos', done: true },
+        { txt: 'The old quilt', done: true }
+      ]}
+    ],
+    t4Detail: -1,
+    swipeI: -1,
+    swipeDx: 0,
+    t5Day: 5,
+    t4bStep: 0,
+    t4bEmail: '',
+    t3aNew: '',
+    t3bDay: 1,
+    t3bPages: [
+      [
+        { type: 'task', txt: 'Water the tomatoes', st: 'done' },
+        { type: 'task', txt: 'Fix the deploy pipeline', st: 'moved' },
+        { type: 'note', txt: 'Slow coffee morning — let it happen.', st: 'note' },
+        { type: 'task', txt: 'Call about the fence quote', st: 'moved' },
+        { type: 'task', txt: 'Return library books', st: 'done' }
+      ],
+      [
+        { type: 'task', txt: 'Fix the deploy pipeline', st: 'open' },
+        { type: 'task', txt: 'Call about the fence quote', st: 'open' },
+        { type: 'task', txt: 'Buy sparklers before 6', st: 'open' },
+        { type: 'note', txt: 'Fireworks tonight from the roof.', st: 'note' },
+        { type: 'task', txt: 'Prep picnic basket', st: 'done' }
+      ],
+      [
+        { type: 'task', txt: 'Sleep in', st: 'open' },
+        { type: 'task', txt: 'Re-stake the tomato rows', st: 'open' }
+      ]
+    ],
+    t3cOpen: 0,
+    t4Tab: 'today',
+    t4Day: 0,
+    t3cShelves: [
+      { name: 'Garden', color: '#7a8c4e', tasks: [
+        { txt: 'Water the tomatoes', done: true, due: '' },
+        { txt: 'Re-stake the back row', done: false, due: 'today' },
+        { txt: 'Order fall seeds', done: false, due: 'Jul 12' },
+        { txt: 'Compost turn', done: false, due: '' }
+      ]},
+      { name: 'Home', color: '#c8a24e', tasks: [
+        { txt: 'Call about the fence quote', done: false, due: 'today' },
+        { txt: 'Fix the porch light', done: false, due: '' },
+        { txt: 'Deep-clean the pantry', done: true, due: '' }
+      ]},
+      { name: 'Side project', color: '#b4573e', tasks: [
+        { txt: 'Fix the deploy pipeline', done: false, due: 'today' },
+        { txt: 'Write the README', done: false, due: 'Jul 8' },
+        { txt: 'Ship reminders feature', done: true, due: '' }
+      ]}
+    ],
+    openTl: -1,
+    pickedDay: -1,
+    query: '',
+    activeTag: ''
+  };
+
+  entryDays = { 4: '#b4573e', 3: '#d0703f', 1: '#c8a24e', 29: '#d0703f' };
+
+  tagList = ['family', 'garden', 'work', 'weekend', 'food'];
+
+  entryTags = [['family', 'weekend'], ['work'], ['garden'], ['family']];
+
+  prompts = [
+    'What made you slow down today?',
+    'Describe a smell or sound from today you want to remember.',
+    'What would you tell this morning\u2019s version of you?',
+    'One small thing that went better than expected?'
+  ];
+
+  moodDefs = [
+    { label: 'heavy', color: '#8a6f9c' },
+    { label: 'flat', color: '#9c9484' },
+    { label: 'okay', color: '#c8a24e' },
+    { label: 'warm', color: '#d0703f' },
+    { label: 'glowing', color: '#b4573e' }
+  ];
+
+  threadData = [
+    { day: 'FRI 4', title: 'Fireworks from the roof', mood: 'glowing', moodColor: '#b4573e', body: 'We climbed up with the old quilt and watched the whole valley light up. The dog hid under my arm the entire time.' },
+    { day: 'THU 3', title: 'Slow morning, fast afternoon', mood: 'warm', moodColor: '#d0703f', body: 'Coffee took forty minutes and I let it. Then the deploy pipeline broke and the day sprinted away from me \u2014 but the fix felt good.' },
+    { day: 'TUE 1', title: 'The garden fought back', mood: 'okay', moodColor: '#c8a24e', body: 'Tomato stakes down after the wind. Spent an hour re-tying them and found three ripe ones hiding underneath.' },
+    { day: 'SUN 29', title: 'Called mom', mood: 'warm', moodColor: '#d0703f', body: 'Two hours. She told the story about the lake house again and somehow it had new details this time.' }
+  ];
+
+  emberMoods = [
+    { max: 20, label: 'A heavy one', bg: 'linear-gradient(180deg,#1c1a20 0%,#241e22 100%)', glow: '#7a6a92' },
+    { max: 45, label: 'Quiet, but okay', bg: 'linear-gradient(180deg,#1f1b18 0%,#2a221c 100%)', glow: '#a98a58' },
+    { max: 70, label: 'Warm around the edges', bg: 'linear-gradient(180deg,#221a14 0%,#31221708 100%), linear-gradient(180deg,#221a14 0%,#302115 100%)', glow: '#d0703f' },
+    { max: 101, label: 'Glowing', bg: 'linear-gradient(180deg,#26190f 0%,#3a2412 100%)', glow: '#e08a5c' }
+  ];
+
+  renderVals() {
+    const s = this.state;
+
+    const moodsA = this.moodDefs.map((m, i) => ({
+      label: m.label,
+      select: () => this.setState({ moodA: i }),
+      chipStyle: {
+        flex: 1, border: 'none', cursor: 'pointer', padding: '9px 0',
+        borderRadius: 999, font: "600 11.5px 'Karla',sans-serif",
+        background: i === s.moodA ? m.color : 'rgba(0,0,0,.05)',
+        color: i === s.moodA ? '#fff' : '#8a7a6a',
+        boxShadow: i === s.moodA ? '0 3px 8px rgba(120,60,30,.25)' : 'none',
+        transition: 'all 200ms ease'
+      }
+    }));
+
+    const threadEntries = this.threadData.map((e, i) => {
+      const open = s.openThread === i;
+      return Object.assign({}, e, {
+        open: open,
+        closed: !open,
+        toggle: () => this.setState({ openThread: open ? -1 : i }),
+        rowStyle: {
+          display: 'flex', cursor: 'pointer', padding: '10px 0',
+          background: open ? 'rgba(255,253,248,.85)' : 'transparent',
+          borderTop: open ? '1px solid #eadfca' : '1px solid transparent',
+          borderBottom: open ? '1px solid #eadfca' : '1px solid transparent',
+          transition: 'background 250ms ease'
+        },
+        knotStyle: {
+          width: open ? 16 : 12, height: open ? 16 : 12, borderRadius: '50%',
+          background: e.moodColor, border: '3px solid #f6efe3',
+          boxShadow: '0 0 0 2px ' + e.moodColor + (open ? '' : '55'),
+          transition: 'all 250ms ease'
+        }
+      });
+    });
+
+    const em = this.emberMoods.find(m => s.emberVal < m.max);
+    const glowSize = 90 + s.emberVal * 0.7;
+
+    const words = s.draftA.trim() ? s.draftA.trim().split(/\s+/).length : 0;
+
+    // --- 2a: tabs ---
+    const tabs = ['today', 'timeline', 'search'].map(id => ({
+      label: id === 'today' ? 'Today' : id === 'timeline' ? 'Timeline' : 'Search',
+      go: () => this.setState({ tab: id }),
+      style: {
+        flex: 1, border: 'none', cursor: 'pointer', padding: '8px 0',
+        borderRadius: 999, font: "600 12px 'Karla',sans-serif",
+        background: s.tab === id ? '#2e2620' : 'transparent',
+        color: s.tab === id ? '#f6efe1' : '#a4906f',
+        transition: 'all 200ms ease'
+      }
+    }));
+
+    // --- 2a: calendar (July 2026 starts Wed; 31 days) ---
+    const calDays = [];
+    for (let i = 0; i < 2; i++) calDays.push({ num: '', hasDot: false, pick: () => {}, cellStyle: {}, dotStyle: {} });
+    for (let d = 1; d <= 31; d++) {
+      // June 29 entry shown in-list only; July dots from entryDays (29 excluded)
+      const dot = d !== 29 && this.entryDays[d];
+      const picked = s.pickedDay === d;
+      const future = d > 4;
+      calDays.push({
+        num: String(d),
+        hasDot: !!dot,
+        pick: dot ? (() => this.setState({ pickedDay: picked ? -1 : d, openTl: this.threadData.findIndex(e => e.day.endsWith(' ' + d)) })) : (() => {}),
+        cellStyle: {
+          textAlign: 'center', padding: '5px 0 3px', borderRadius: 8,
+          font: "500 12px 'Karla',sans-serif",
+          color: future ? '#d9cdb4' : '#5c4f3e',
+          background: picked ? '#f1e6d2' : 'transparent',
+          cursor: dot ? 'pointer' : 'default',
+          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2
+        },
+        dotStyle: { width: 5, height: 5, borderRadius: '50%', background: dot || 'transparent' }
+      });
+    }
+
+    const timelineList = this.threadData.map((e, i) => {
+      const open = s.openTl === i;
+      return Object.assign({}, e, {
+        open: open,
+        toggle: () => this.setState({ openTl: open ? -1 : i }),
+        cardStyle: {
+          margin: '0 22px 8px', background: open ? '#fffdf8' : 'rgba(255,253,248,.55)',
+          border: '1px solid ' + (open ? '#e8ddc9' : '#f0e7d6'),
+          borderRadius: 14, padding: '11px 14px', cursor: 'pointer',
+          transition: 'background 200ms ease'
+        }
+      });
+    });
+
+    // --- 2a: search ---
+    const q = s.query.trim().toLowerCase();
+    const matches = this.threadData.filter((e, i) => {
+      const tagOk = !s.activeTag || this.entryTags[i].indexOf(s.activeTag) !== -1;
+      const qOk = !q || (e.title + ' ' + e.body + ' ' + e.mood).toLowerCase().indexOf(q) !== -1;
+      return tagOk && qOk;
+    });
+    const tagChips = this.tagList.map(t => ({
+      label: '#' + t,
+      pick: () => this.setState({ activeTag: s.activeTag === t ? '' : t }),
+      chipStyle: {
+        border: 'none', cursor: 'pointer', padding: '6px 12px', borderRadius: 999,
+        font: "600 11.5px 'Karla',sans-serif",
+        background: s.activeTag === t ? '#b4573e' : 'rgba(0,0,0,.05)',
+        color: s.activeTag === t ? '#fff' : '#8a7a6a',
+        transition: 'all 180ms ease'
+      }
+    }));
+
+    // --- 3a: day page tasks ---
+    const priColors = ['transparent', '#d9cdb4', '#c8a24e', '#b4573e'];
+    const t3aTasks = this.state.t3aTasks.map((k, i) => {
+      const subDone = k.subs.filter(x => x.done).length;
+      return {
+        txt: k.txt,
+        check: k.done ? '✓' : k.moved ? '›' : '',
+        due: k.due,
+        hasDue: !!k.due && !k.done && !k.moved,
+        rec: k.rec,
+        sub: k.subs.length ? subDone + ' of ' + k.subs.length + ' steps' : '',
+        hasSub: k.subs.length > 0,
+        movedChip: k.moved,
+        openDetail: () => { if (this._swiped) return; this.setState({ t4Detail: i }); },
+        toggle: () => {
+          if (this._swiped) return;
+          const a = this.state.t3aTasks.slice();
+          a[i] = Object.assign({}, a[i], { done: !a[i].done, moved: false });
+          this.setState({ t3aTasks: a });
+        },
+        rowStyle: {
+          display: 'flex', alignItems: 'flex-start', gap: 12, padding: '11px 14px',
+          background: (k.done || k.moved) ? 'rgba(255,253,248,.5)' : '#fffdf8',
+          border: '1px solid ' + ((k.done || k.moved) ? '#f0e7d6' : '#e8ddc9'),
+          borderRadius: 14, position: 'relative', touchAction: 'pan-y',
+          transform: 'translateX(' + (s.swipeI === i ? s.swipeDx : 0) + 'px)',
+          transition: s.swipeI === i ? 'background 200ms ease' : 'all 200ms ease'
+        },
+        underStyle: {
+          position: 'absolute', inset: 0, borderRadius: 14,
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          padding: '0 18px',
+          background: s.swipeI === i ? (s.swipeDx > 0 ? '#7a8c4e' : '#b4573e') : 'transparent',
+          opacity: s.swipeI === i ? Math.min(1, Math.abs(s.swipeDx) / 70) : 0
+        },
+        pDown: (ev) => {
+          this._sw = { i: i, x: ev.clientX, on: true };
+          this._swiped = false;
+          ev.currentTarget.setPointerCapture(ev.pointerId);
+        },
+        pMove: (ev) => {
+          if (!this._sw || !this._sw.on || this._sw.i !== i) return;
+          const dx = Math.max(-110, Math.min(110, ev.clientX - this._sw.x));
+          if (Math.abs(dx) > 8) this._swiped = true;
+          this.setState({ swipeI: i, swipeDx: dx });
+        },
+        pUp: () => {
+          if (!this._sw || this._sw.i !== i) return;
+          this._sw.on = false;
+          const dx = this.state.swipeDx;
+          const a = this.state.t3aTasks.slice();
+          if (this.state.swipeI === i && dx > 70) a[i] = Object.assign({}, a[i], { done: !a[i].done, moved: false });
+          if (this.state.swipeI === i && dx < -70) a[i] = Object.assign({}, a[i], { moved: !a[i].moved, done: false });
+          this.setState({ t3aTasks: a, swipeI: -1, swipeDx: 0 });
+        },
+        boxStyle: {
+          width: 24, height: 24, flex: 'none', borderRadius: 8, cursor: 'pointer',
+          border: '1.5px solid ' + (k.done ? '#b4573e' : k.moved ? '#c9b795' : '#d8c8a8'),
+          background: k.done ? '#b4573e' : '#fff', color: k.done ? '#fff' : '#b4573e',
+          font: "700 13px 'Karla',sans-serif", display: 'flex',
+          alignItems: 'center', justifyContent: 'center', transition: 'all 180ms ease'
+        },
+        txtStyle: {
+          font: "500 15px/1.35 'Karla',sans-serif",
+          color: (k.done || k.moved) ? '#b3a184' : '#2e2620',
+          textDecoration: k.done ? 'line-through' : 'none',
+          cursor: 'pointer'
+        },
+        priStyle: {
+          width: 6, height: 6, borderRadius: '50%', marginTop: 8, flex: 'none',
+          background: (k.done || k.moved) ? 'transparent' : priColors[k.pri]
+        }
+      };
+    });
+
+    // --- 4a: task detail ---
+    const dIdx = s.t4Detail;
+    const dTask = dIdx >= 0 ? this.state.t3aTasks[dIdx] : null;
+    const patchDetail = (patch) => {
+      const a = this.state.t3aTasks.slice();
+      a[dIdx] = Object.assign({}, a[dIdx], patch);
+      this.setState({ t3aTasks: a });
+    };
+    const detailVals = dTask ? {
+      detailOpen: true,
+      detailTitle: dTask.txt,
+      detailProj: dTask.proj,
+      detailDue: dTask.due || 'no due time',
+      detailRec: dTask.rec,
+      detailMovedLabel: dTask.moved ? '‹ Bring back to today' : '› Move to tomorrow',
+      detailMove: () => { patchDetail({ moved: !dTask.moved, done: false }); this.setState({ t4Detail: -1 }); },
+      detailHasSubs: dTask.subs.length > 0,
+      detailSubs: dTask.subs.map((x, xi) => ({
+        txt: x.txt,
+        check: x.done ? '✓' : '',
+        toggle: () => {
+          const subs = dTask.subs.slice();
+          subs[xi] = Object.assign({}, subs[xi], { done: !subs[xi].done });
+          patchDetail({ subs: subs });
+        },
+        boxStyle: {
+          width: 20, height: 20, flex: 'none', borderRadius: 7, cursor: 'pointer',
+          border: '1.5px solid ' + (x.done ? '#b4573e' : '#d8c8a8'),
+          background: x.done ? '#b4573e' : '#fff', color: '#fff',
+          font: "700 11px 'Karla',sans-serif", display: 'flex',
+          alignItems: 'center', justifyContent: 'center'
+        },
+        txtStyle: {
+          flex: 1, font: "500 14px/1.4 'Karla',sans-serif",
+          color: x.done ? '#b3a184' : '#2e2620',
+          textDecoration: x.done ? 'line-through' : 'none'
+        }
+      })),
+      detailPris: [1, 2, 3].map(p => ({
+        label: p === 1 ? 'low' : p === 2 ? 'medium' : 'high',
+        pick: () => patchDetail({ pri: p }),
+        style: {
+          flex: 1, border: '1px solid ' + (dTask.pri === p ? priColors[p] : '#e8ddc9'),
+          cursor: 'pointer', padding: '8px 0', borderRadius: 10,
+          font: "600 12px 'Karla',sans-serif",
+          background: dTask.pri === p ? priColors[p] : '#fff',
+          color: dTask.pri === p ? '#fff' : '#8a7a6a',
+          transition: 'all 180ms ease'
+        }
+      }))
+    } : {
+      detailOpen: false, detailTitle: '', detailProj: '', detailDue: '', detailRec: false,
+      detailMovedLabel: '', detailMove: () => {}, detailHasSubs: false, detailSubs: [], detailPris: []
+    };
+
+    // --- 5a: week in review ---
+    const t5Data = [
+      { name: 'SU', full: 'Sunday 29', mood: 3, moodColor: '#d0703f', meta: '2 tasks · page written', note: 'Two hours with mom on the phone; the lake house story grew new details.' },
+      { name: 'MO', full: 'Monday 30', mood: 2, moodColor: '#c8a24e', meta: '3 tasks · no page', note: 'A head-down day. The list won, the journal lost.' },
+      { name: 'TU', full: 'Tuesday 1', mood: 2, moodColor: '#c8a24e', meta: '2 tasks · page written', note: 'The garden fought back — wind took the tomato stakes.' },
+      { name: 'WE', full: 'Wednesday 2', mood: 1, moodColor: '#9c9484', note: 'Flat and foggy. Wrote three sentences anyway.', meta: '1 task · page written' },
+      { name: 'TH', full: 'Thursday 3', mood: 3, moodColor: '#d0703f', meta: '2 tasks · page written', note: 'Slow coffee, broken pipeline, good fix. A whole arc in one day.' },
+      { name: 'FR', full: 'Friday 4', mood: 4, moodColor: '#b4573e', meta: '2 tasks · page written', note: 'Fireworks from the roof, dog under my arm.' },
+      { name: 'SA', full: 'Saturday 5', mood: 0, moodColor: '#d9cdb4', meta: 'nothing yet', note: 'Still blank — the week isn\u2019t over.' }
+    ];
+    const t5Bars = t5Data.map((d, i) => ({
+      name: d.name,
+      pick: () => this.setState({ t5Day: i }),
+      style: {
+        flex: 1, border: 'none', background: 'transparent', cursor: 'pointer',
+        display: 'flex', flexDirection: 'column', alignItems: 'center',
+        justifyContent: 'flex-end', gap: 5, height: '100%', padding: 0
+      },
+      barStyle: {
+        width: '100%', borderRadius: 6,
+        height: (10 + d.mood * 13) + 'px',
+        background: d.moodColor,
+        opacity: s.t5Day === i ? 1 : 0.45,
+        outline: s.t5Day === i ? '2px solid #2e2620' : 'none',
+        outlineOffset: 2,
+        transition: 'all 200ms ease'
+      },
+      lblStyle: {
+        font: "600 9px 'Karla',sans-serif",
+        color: s.t5Day === i ? '#2e2620' : '#a4906f'
+      }
+    }));
+    const t5Sel = t5Data[s.t5Day];
+
+    // --- 4b: onboarding ---
+    const obNext = () => this.setState({ t4bStep: Math.min(3, s.t4bStep + 1) });
+    const obDots = [0, 1, 2, 3].map(i => ({ s: {
+      width: s.t4bStep === i ? 18 : 6, height: 6, borderRadius: 3,
+      background: s.t4bStep === i ? '#b4573e' : '#ddd2bc', transition: 'all 250ms ease'
+    }}));
+    const t3aDone = this.state.t3aTasks.filter(k => k.done).length;
+    const t3aAdd = () => {
+      const v = this.state.t3aNew.trim();
+      if (!v) return;
+      this.setState({
+        t3aTasks: this.state.t3aTasks.concat([{ txt: v, done: false, pri: 1, due: '', rec: false, sub: '' }]),
+        t3aNew: ''
+      });
+    };
+
+    // --- 3b: migration pages ---
+    const t3bNames = [['Yesterday', 'Thu · July 3'], ['Today', 'Fri · July 4'], ['Tomorrow', 'Sat · July 5']];
+    const bulletGlyph = { open: '•', done: '✕', moved: '›', note: '—' };
+    const t3bItems = this.state.t3bPages[s.t3bDay].map((b, i) => ({
+      txt: b.txt,
+      glyph: bulletGlyph[b.st],
+      cycle: b.type === 'note' ? (() => {}) : (() => {
+        const pages = this.state.t3bPages.map(p => p.slice());
+        const cur = pages[s.t3bDay][i];
+        const next = cur.st === 'open' ? 'done' : cur.st === 'done' ? 'moved' : 'open';
+        pages[s.t3bDay][i] = Object.assign({}, cur, { st: next });
+        this.setState({ t3bPages: pages });
+      }),
+      bulletStyle: {
+        width: 58, flex: 'none', border: 'none', background: 'transparent',
+        cursor: b.type === 'note' ? 'default' : 'pointer', textAlign: 'center',
+        font: "600 17px/1.3 'Newsreader',serif",
+        color: b.st === 'done' ? '#b3a184' : b.st === 'moved' ? '#b4573e' : b.st === 'note' ? '#c8a24e' : '#2e2620',
+        padding: 0
+      },
+      txtStyle: {
+        flex: 1,
+        font: (b.type === 'note' ? "italic 400 15px/1.5 'Newsreader',serif" : "400 15.5px/1.5 'Newsreader',serif"),
+        color: b.st === 'done' ? '#b3a184' : b.st === 'moved' ? '#a4906f' : b.type === 'note' ? '#6e5b44' : '#2e2620',
+        textDecoration: b.st === 'done' ? 'line-through' : 'none',
+        paddingTop: 1
+      }
+    }));
+    const arrowStyle = (on) => ({
+      width: 38, height: 38, borderRadius: 12, border: '1px solid #e0d4bd',
+      background: '#fffdf8', cursor: on ? 'pointer' : 'default',
+      font: "500 20px 'Newsreader',serif", color: on ? '#2e2620' : '#d9cdb4',
+      display: 'flex', alignItems: 'center', justifyContent: 'center'
+    });
+
+    // --- 3c: shelves ---
+    const t3cShelves = this.state.t3cShelves.map((p, pi) => {
+      const isOpen = s.t3cOpen === pi;
+      const left = p.tasks.filter(t => !t.done).length;
+      return {
+        name: p.name,
+        color: p.color,
+        isOpen: isOpen,
+        open: () => this.setState({ t3cOpen: isOpen ? -1 : pi }),
+        count: left + ' left',
+        dots: p.tasks.map(t => ({ s: {
+          width: 7, height: 7, borderRadius: '50%',
+          background: t.done ? p.color : 'transparent',
+          border: '1.5px solid ' + p.color, opacity: t.done ? 1 : 0.55
+        }})),
+        shelfStyle: {
+          background: '#fffdf8', border: '1px solid #e8ddc9', borderRadius: 16,
+          boxShadow: isOpen ? '0 4px 14px rgba(120,90,50,.1)' : '0 1px 4px rgba(120,90,50,.05)',
+          transition: 'box-shadow 250ms ease'
+        },
+        tasks: p.tasks.map((t, ti) => ({
+          txt: t.txt,
+          check: t.done ? '✓' : '',
+          due: t.due,
+          hasDue: !!t.due && !t.done,
+          toggle: () => {
+            const sh = this.state.t3cShelves.map(x => Object.assign({}, x, { tasks: x.tasks.slice() }));
+            sh[pi].tasks[ti] = Object.assign({}, sh[pi].tasks[ti], { done: !sh[pi].tasks[ti].done });
+            this.setState({ t3cShelves: sh });
+          },
+          boxStyle: {
+            width: 20, height: 20, flex: 'none', borderRadius: 7, cursor: 'pointer',
+            border: '1.5px solid ' + (t.done ? p.color : '#d8c8a8'),
+            background: t.done ? p.color : '#fff', color: '#fff',
+            font: "700 11px 'Karla',sans-serif", display: 'flex',
+            alignItems: 'center', justifyContent: 'center'
+          },
+          txtStyle: {
+            flex: 1, font: "500 13.5px/1.35 'Karla',sans-serif",
+            color: t.done ? '#b3a184' : '#2e2620',
+            textDecoration: t.done ? 'line-through' : 'none'
+          }
+        }))
+      };
+    });
+    const t3cToday = [];
+    this.state.t3cShelves.forEach(p => p.tasks.forEach(t => {
+      if (t.due === 'today' && !t.done) t3cToday.push({
+        proj: p.name, color: p.color, txt: t.txt,
+        cardStyle: {
+          flex: 1, background: '#fffdf8', border: '1px solid #e8ddc9',
+          borderTop: '3px solid ' + p.color, borderRadius: 12, padding: '10px 12px'
+        }
+      });
+    }));
+
+    // --- 4a: tabs + week ---
+    const t4Tabs = ['today', 'projects', 'week'].map(id => ({
+      label: id === 'today' ? 'Today' : id === 'projects' ? 'Projects' : 'Week',
+      go: () => this.setState({ t4Tab: id }),
+      style: {
+        flex: 1, border: 'none', cursor: 'pointer', padding: '8px 0',
+        borderRadius: 999, font: "600 12px 'Karla',sans-serif",
+        background: s.t4Tab === id ? '#2e2620' : 'transparent',
+        color: s.t4Tab === id ? '#f6efe1' : '#a4906f',
+        transition: 'all 200ms ease'
+      }
+    }));
+
+    const weekData = [
+      { name: 'FRI', num: '4', title: 'Friday · July 4', tasks: [
+        { txt: 'Fix the deploy pipeline', color: '#b4573e', when: 'today', rec: false },
+        { txt: 'Buy sparklers', color: '#c8a24e', when: '6 pm', rec: false },
+        { txt: 'Water the tomatoes', color: '#7a8c4e', when: 'morning', rec: true }
+      ]},
+      { name: 'SAT', num: '5', title: 'Saturday · July 5', tasks: [
+        { txt: 'Re-stake the tomato rows', color: '#7a8c4e', when: 'anytime', rec: false }
+      ]},
+      { name: 'SUN', num: '6', title: 'Sunday · July 6', tasks: [] },
+      { name: 'MON', num: '7', title: 'Monday · July 7', tasks: [
+        { txt: 'Call about the fence quote', color: '#c8a24e', when: '9 am', rec: false },
+        { txt: 'Water the tomatoes', color: '#7a8c4e', when: 'morning', rec: true }
+      ]},
+      { name: 'TUE', num: '8', title: 'Tuesday · July 8', tasks: [
+        { txt: 'Write the README', color: '#b4573e', when: 'due', rec: false }
+      ]},
+      { name: 'WED', num: '9', title: 'Wednesday · July 9', tasks: [] },
+      { name: 'THU', num: '10', title: 'Thursday · July 10', tasks: [
+        { txt: 'Order fall seeds', color: '#7a8c4e', when: 'due Jul 12', rec: false }
+      ]}
+    ];
+    const t4Days = weekData.map((d, i) => ({
+      name: d.name,
+      num: d.num,
+      pick: () => this.setState({ t4Day: i }),
+      style: {
+        flex: 1, border: '1px solid ' + (s.t4Day === i ? '#2e2620' : '#e8ddc9'),
+        cursor: 'pointer', padding: '8px 0 6px', borderRadius: 12,
+        background: s.t4Day === i ? '#2e2620' : '#fffdf8',
+        color: s.t4Day === i ? '#f6efe1' : '#5c4f3e',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1,
+        transition: 'all 180ms ease'
+      },
+      dotStyle: {
+        width: 4, height: 4, borderRadius: '50%', marginTop: 2,
+        background: d.tasks.length ? (s.t4Day === i ? '#e08a5c' : '#b4573e') : 'transparent'
+      }
+    }));
+    const t4Sel = weekData[s.t4Day];
+
+    // --- 2a: reminders ---
+    const dayNames = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    const remindDays = dayNames.map((n, i) => ({
+      label: n,
+      pick: () => {
+        const f = s.remindDayFlags.slice();
+        f[i] = !f[i];
+        this.setState({ remindDayFlags: f });
+      },
+      style: {
+        flex: 1, border: 'none', cursor: 'pointer', padding: '9px 0',
+        borderRadius: 10, font: "600 12px 'Karla',sans-serif",
+        background: s.remindDayFlags[i] ? '#b4573e' : 'rgba(0,0,0,.05)',
+        color: s.remindDayFlags[i] ? '#fff' : '#a4906f',
+        opacity: s.remindOn ? 1 : 0.45,
+        transition: 'all 180ms ease'
+      }
+    }));
+    const remindTimes = ['8:00 am', '12:30 pm', '6:30 pm', '9:00 pm'].map(t => ({
+      label: t,
+      pick: () => this.setState({ remindTime: t }),
+      style: {
+        flex: 1, border: '1px solid ' + (s.remindTime === t ? '#b4573e' : '#e8ddc9'),
+        cursor: 'pointer', padding: '9px 0', borderRadius: 10,
+        font: "600 12px 'Karla',sans-serif",
+        background: s.remindTime === t ? '#fdf3ec' : '#fff',
+        color: s.remindTime === t ? '#b4573e' : '#8a7a6a',
+        opacity: s.remindOn ? 1 : 0.45,
+        transition: 'all 180ms ease'
+      }
+    }));
+    const activeDayCount = s.remindDayFlags.filter(Boolean).length;
+    const remindSummary = s.remindOn
+      ? ('A gentle nudge at ' + s.remindTime + (activeDayCount === 7 ? ', every day.' : ', ' + activeDayCount + ' days a week.'))
+      : 'Reminders are off — the journal will stay quiet.';
+
+    return Object.assign(detailVals, {
+      t5Bars: t5Bars,
+      t5SelName: t5Sel.full,
+      t5SelMeta: t5Sel.meta,
+      t5SelNote: t5Sel.note,
+      closeDetail: () => this.setState({ t4Detail: -1 }),
+      t4bStep0: s.t4bStep === 0,
+      t4bStep1: s.t4bStep === 1,
+      t4bStep2: s.t4bStep === 2,
+      t4bStep3: s.t4bStep === 3,
+      t4bNext: obNext,
+      t4bBack: () => this.setState({ t4bStep: Math.max(0, s.t4bStep - 1) }),
+      t4bRestart: () => this.setState({ t4bStep: 0 }),
+      t4bDots: obDots,
+      t4bEmail: s.t4bEmail,
+      t4bShowNext: s.t4bStep === 0 || s.t4bStep === 2,
+      t4bNextLabel: s.t4bStep === 0 ? 'Begin' : 'Set the reminder',
+      t4bOnEmail: (ev) => this.setState({ t4bEmail: ev.target.value }),
+      t4Tabs: t4Tabs,
+      t4TabToday: s.t4Tab === 'today',
+      t4TabProjects: s.t4Tab === 'projects',
+      t4TabWeek: s.t4Tab === 'week',
+      t4Days: t4Days,
+      t4DayTitle: t4Sel.title,
+      t4DayTasks: t4Sel.tasks,
+      t4DayEmpty: t4Sel.tasks.length === 0,
+      t3aTasks: t3aTasks,
+      t3aProgress: t3aDone + ' of ' + this.state.t3aTasks.length + ' done — the rest can wait for the fireworks',
+      t3aNew: s.t3aNew,
+      t3aOnNew: (ev) => this.setState({ t3aNew: ev.target.value }),
+      t3aOnKey: (ev) => { if (ev.key === 'Enter') t3aAdd(); },
+      t3bDayName: t3bNames[s.t3bDay][0],
+      t3bDayDate: t3bNames[s.t3bDay][1],
+      t3bItems: t3bItems,
+      t3bPrev: () => { if (s.t3bDay > 0) this.setState({ t3bDay: s.t3bDay - 1 }); },
+      t3bNext: () => { if (s.t3bDay < 2) this.setState({ t3bDay: s.t3bDay + 1 }); },
+      t3bPrevStyle: arrowStyle(s.t3bDay > 0),
+      t3bNextStyle: arrowStyle(s.t3bDay < 2),
+      t3cShelves: t3cShelves,
+      t3cToday: t3cToday,
+      openReminders: () => this.setState({ remindersOpen: true }),
+      closeReminders: () => this.setState({ remindersOpen: false }),
+      remindersOpen: s.remindersOpen,
+      remindOn: s.remindOn,
+      toggleRemind: () => this.setState({ remindOn: !s.remindOn }),
+      remindToggleStyle: {
+        width: 46, height: 27, borderRadius: 999, border: 'none', cursor: 'pointer',
+        background: s.remindOn ? '#b4573e' : '#ddd2bc', position: 'relative',
+        transition: 'background 200ms ease'
+      },
+      remindKnobStyle: {
+        position: 'absolute', top: 3, left: s.remindOn ? 22 : 3,
+        width: 21, height: 21, borderRadius: '50%', background: '#fff',
+        boxShadow: '0 1px 3px rgba(0,0,0,.25)', transition: 'left 200ms ease'
+      },
+      remindSummary: remindSummary,
+      remindTimes: remindTimes,
+      remindDays: remindDays,
+      bellStyle: {
+        width: 40, height: 40, borderRadius: 12, border: '1px solid #e8ddc9',
+        background: '#fffdf8', cursor: 'pointer', fontSize: 16,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        position: 'relative', marginTop: 4
+      },
+      tabs: tabs,
+      tabToday: s.tab === 'today',
+      tabTimeline: s.tab === 'timeline',
+      tabSearch: s.tab === 'search',
+      calDays: calDays,
+      timelineList: timelineList,
+      entryCount: this.threadData.length,
+      query: s.query,
+      onQuery: (ev) => this.setState({ query: ev.target.value }),
+      tagChips: tagChips,
+      searchResults: matches,
+      noResults: matches.length === 0,
+      promptA: this.prompts[s.promptIdx],
+      shufflePrompt: () => this.setState({ promptIdx: (s.promptIdx + 1) % this.prompts.length }),
+      onDraftA: (ev) => this.setState({ draftA: ev.target.value }),
+      wordCountA: words === 0 ? 'no words yet' : words + (words === 1 ? ' word' : ' words'),
+      moodsA: moodsA,
+      threadEntries: threadEntries,
+      emberVal: s.emberVal,
+      onEmber: (ev) => this.setState({ emberVal: Number(ev.target.value) }),
+      emberBg: em.bg,
+      emberMoodLabel: em.label,
+      emberGlowStyle: {
+        width: glowSize, height: glowSize, borderRadius: '50%',
+        background: 'radial-gradient(circle, ' + em.glow + ' 0%, ' + em.glow + '33 55%, transparent 75%)',
+        filter: 'blur(2px)',
+        animation: 'gentlePulse 3.5s ease-in-out infinite',
+        transition: 'all 500ms ease'
+      }
+    });
+  }
+}
+</script>
+</body>
+</html>
